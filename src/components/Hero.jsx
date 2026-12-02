@@ -1,78 +1,72 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { content } from '../config/content';
-import SectionShell from './SectionShell';
-import logo from '../assets/logo-light-nobackground.png';
+import Sparkle from './Sparkle';
+
+function GraphArt() {
+  return (
+    <svg
+      className="pointer-events-none absolute right-[-8%] top-1/2 hidden h-[120%] w-[62%] -translate-y-1/2 text-white opacity-[0.1] md:block"
+      viewBox="0 0 600 600"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <path d="M60 540V60M60 540H560" />
+      <path d="M60 340H560M310 60V540" strokeDasharray="4 8" />
+      <path d="M110 120C190 560 430 560 510 120" />
+      <path d="M60 60l-8 14M60 60l8 14M560 540l-14-8M560 540l-14 8" />
+      <circle cx="310" cy="470" r="6" fill="currentColor" />
+    </svg>
+  );
+}
 
 export default function Hero() {
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const reduce = useReducedMotion();
+  const h = content.hero;
+  const fade = (delay) =>
+    reduce
+      ? {}
+      : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay } };
 
   return (
-    <section id="home" className="pt-24">
-      <SectionShell>
-        <div className="text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-3 mb-8 bg-brand-secondary ring-1 ring-brand-line rounded-lg px-4 py-2"
-          >
-            <img src={logo} alt="Poojitha Tutoring" className="h-7 w-auto object-contain" />
-            <span className="font-body text-sm font-semibold text-brand-primary">Trusted 1:1 Tutoring</span>
-          </motion.div>
+    <section id="home" className="relative overflow-hidden bg-navy pt-16">
+      <GraphArt />
+      <Sparkle className="absolute right-[10%] top-28 hidden text-berry-bright/80 md:block" size={44} />
+      <Sparkle className="absolute right-[24%] top-[62%] hidden text-white/30 md:block" size={20} />
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold text-brand-primary mb-6 leading-[1.05] tracking-tight">
-              Excel in Your Studies
-            </h1>
-            <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold text-brand-primary mb-8 leading-[1.05] tracking-tight">
-              with Personalized Tutoring
-            </h2>
-          </motion.div>
+      <div className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        <motion.p {...fade(0)} className="label !text-berry-bright">{h.label}</motion.p>
+        <motion.h1
+          {...fade(0.1)}
+          className="mt-5 max-w-3xl text-4xl !text-white sm:text-6xl lg:text-7xl"
+        >
+          {h.title}
+        </motion.h1>
+        <motion.p {...fade(0.2)} className="mt-6 max-w-xl text-lg text-white/80">
+          {h.subtitle}
+        </motion.p>
+        <motion.p {...fade(0.25)} className="mt-4 text-sm font-medium text-white/60">
+          {h.credential}
+        </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="font-body text-lg sm:text-xl text-brand-muted mb-12 max-w-3xl mx-auto leading-relaxed font-semibold"
-          >
-            {content.hero.subtitle}
-          </motion.p>
+        <motion.div {...fade(0.3)} className="mt-10 flex flex-col gap-4 sm:flex-row">
+          <a href="#booking" className="btn-primary ring-1 ring-berry-bright/50">{h.ctaPrimary}</a>
+          <a href="#subjects" className="btn-ghost-dark">{h.ctaSecondary}</a>
+        </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
-            <motion.button
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => scrollToSection('#booking')}
-              className="font-body bg-brand-primary text-white px-8 py-3 rounded-lg font-semibold text-base hover:bg-primary-700 transition-all shadow-md hover:shadow-lg"
-            >
-              {content.hero.ctaPrimary}
-            </motion.button>
-
-            <motion.button
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => scrollToSection('#subjects')}
-              className="font-body bg-brand-primary border-2 border-brand-primary text-white px-8 py-3 rounded-lg font-semibold text-base hover:bg-primary-700 transition-all"
-            >
-              {content.hero.ctaSecondary} →
-            </motion.button>
-          </motion.div>
-        </div>
-      </SectionShell>
+        <motion.ul
+          {...fade(0.4)}
+          className="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm font-medium text-white/80"
+        >
+          {h.facts.map((f) => (
+            <li key={f} className="flex items-center gap-2">
+              <Sparkle className="text-berry-bright" size={12} />
+              {f}
+            </li>
+          ))}
+        </motion.ul>
+      </div>
     </section>
   );
 }

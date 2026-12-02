@@ -1,91 +1,30 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Heart, Target, TrendingUp } from 'lucide-react';
 import { content } from '../config/content';
-import SectionShell from './SectionShell';
-
-const iconMap = {
-  heart: Heart,
-  target: Target,
-  trending: TrendingUp
-};
+import Section from './Section';
+import Reveal from './Reveal';
+import markDark from '../assets/mark-dark.svg';
 
 export default function About() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 }
-    }
-  };
-
+  const a = content.about;
   return (
-    <section id="about">
-      <SectionShell>
-        <motion.div
-          ref={ref}
-          initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
-          variants={containerVariants}
-        >
-          <motion.div variants={itemVariants} className="text-center mb-20">
-            <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-brand-primary mb-6 tracking-tight leading-tight">
-              {content.about.title}
-            </h2>
-            <p className="font-body text-lg sm:text-xl text-brand-muted max-w-3xl mx-auto leading-relaxed font-semibold">
-              {content.about.description}
-            </p>
-           
-            <p className="font-body text-sm sm:text-lg text-brand-muted max-w-3xl mx-auto leading-relaxed font-semibold m-3">
-              Languages I speak: Telugu, Hindi and English
-            </p>
-          </motion.div>
+    <Section id="about" label={a.label} title={a.title} tone="navy">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+        <Reveal>
+          <p className="text-lg leading-relaxed text-white/85">{a.description}</p>
+          <p className="mt-5 text-sm font-medium text-white/60">{a.languages}</p>
+          <img src={markDark} alt="" aria-hidden="true" className="mt-10 hidden h-28 w-28 opacity-90 lg:block" />
+        </Reveal>
 
-          <motion.div
-            variants={containerVariants}
-            className="grid md:grid-cols-3 gap-8"
-          >
-            {content.about.values.map((value, index) => {
-              const icons = [Heart, Target, TrendingUp];
-              const Icon = icons[index];
-              
-              return (
-                <motion.div
-                  key={value.title}
-                  variants={itemVariants}
-                  whileHover={{ y: -6 }}
-                  className="bg-brand-surface p-10 rounded-xl shadow-sm ring-1 ring-brand-line hover:shadow-lg transition-all"
-                >
-                  <div className="bg-brand-accent w-12 h-12 rounded-lg flex items-center justify-center mb-6">
-                    <Icon className="h-6 w-6 text-white" />
-                  </div>
-                  <h3 className="font-heading text-2xl font-bold text-brand-primary mb-4">
-                    {value.title}
-                  </h3>
-                  <p className="font-body text-brand-muted leading-relaxed text-base font-semibold">
-                    {value.description}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </motion.div>
-      </SectionShell>
-    </section>
+        <div className="grid gap-4">
+          {a.values.map((v, i) => (
+            <Reveal key={v.title} delay={i * 0.1}>
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-6">
+                <h3 className="text-lg !text-white">{v.title}</h3>
+                <p className="mt-2 text-white/75">{v.description}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </Section>
   );
 }

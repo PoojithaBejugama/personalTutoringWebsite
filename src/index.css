@@ -1,35 +1,53 @@
-@import url('https://fonts.cdnfonts.com/css/trend-sans-one');
-@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  * {
+  html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
   body {
-    font-family: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
-    background-color: #fff7fb;
-    color: #2f2431;
-    min-height: 100vh;
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    background: #ffffff;
+    color: #2B3648;
     line-height: 1.6;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Trend Sans One', ui-sans-serif, system-ui, sans-serif;
+  h1, h2, h3, h4 {
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: #2f2431;
+    line-height: 1.1;
+    color: #0F1B2D;
+  }
+
+  :focus-visible {
+    outline: 3px solid #E0457B;
+    outline-offset: 2px;
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .label {
+    @apply text-xs font-medium uppercase tracking-[0.2em] text-berry;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-berry text-white hover:bg-berry-dark;
+  }
+  .btn-ghost-dark {
+    @apply btn border border-white/30 text-white hover:bg-white/10;
+  }
+  .btn-ghost-light {
+    @apply btn border border-navy/20 text-navy hover:bg-navy/5;
   }
 }

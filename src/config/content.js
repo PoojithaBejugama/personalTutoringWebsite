@@ -1,205 +1,169 @@
-// Content configuration for easy editing
+// All site copy lives here. Edit text, rates, and links in this file only.
 export const content = {
-  // Hero Section
+  brand: {
+    name: 'Poojitha STEM Tutoring',
+    short: 'Poojitha',
+    tagline: 'Find the gap. Fix it. Make it stick.',
+  },
+
   hero: {
-    title: "Excel in Your Studies with Personalized Tutoring",
-    subtitle: "Expert private tutoring for grades 7-12 in Math, English, and Physics. Achieve your academic goals with patient, structured, and results-driven support.",
-    ctaPrimary: "Book a Free Intro Call",
-    ctaSecondary: "View Subjects"
+    label: 'Grade 9-12 Math & Physics',
+    title: 'Find the gap. Fix it. Make it stick.',
+    subtitle:
+      'One-on-one Math and Physics tutoring for Ontario high school students. Online or in person across Durham Region, with a clear plan for every student.',
+    credential: 'Taught by a University of Toronto graduate student',
+    ctaPrimary: 'Book a free 15-min trial',
+    ctaSecondary: 'See subjects',
+    facts: ['Grades 9-12', 'Ontario curriculum', 'Online + in person', 'Free 15-min trial'],
   },
 
-  // About Section
-  about: {
-    title: "About Me",
-    description: "I’m a Computer Engineering graduate with distinction and an experienced tutor who helps students build strong foundations and real confidence. My teaching style focuses on patience, clear explanations, and strategies tailored to each student’s learning style.",
-    values: [
-      {
-        title: "Patient & Supportive",
-        description: "I create a comfortable learning environment where students feel confident asking questions and making mistakes."
-      },
-      {
-        title: "Structured Approach",
-        description: "Every session follows a clear plan with specific goals, progress tracking, and regular feedback."
-      },
-      {
-        title: "Results-Driven",
-        description: "My students consistently improve their grades and build lasting skills that extend beyond the classroom."
-      }
-    ]
-  },
-
-  // Subjects Section
-  subjects: {
-    title: "Subjects I Teach",
-    subtitle: "Comprehensive support across key academic areas",
+  steps: {
+    label: 'How it works',
+    title: 'A simple plan, from the first session',
     list: [
       {
-        name: "Mathematics",
-        description: "Algebra, Geometry, Trigonometry, and foundational math concepts for grades 9-12.",
-        icon: "calculator"
+        title: 'Free 15-minute trial',
+        description: 'Tell me the course, the teacher’s style, and where things feel stuck. No pressure and no commitment.',
       },
       {
-        name: "Advanced Functions",
-        description: "Pre-calculus, functions, transformations, and advanced algebraic concepts.",
-        icon: "function"
+        title: 'Find the gap',
+        description: 'We locate the exact skill where understanding broke, whether it is last year’s algebra or this unit’s vectors.',
       },
       {
-        name: "Calculus & Vectors",
-        description: "Derivatives, integrals, limits, and vector mathematics for senior students.",
-        icon: "trending-up"
+        title: 'Fix it and practise',
+        description: 'Step-by-step teaching, then targeted practice and test prep until the method sticks without help.',
       },
-      {
-        name: "English",
-        description: "Essay writing, literary analysis, grammar, and reading comprehension.",
-        icon: "book-open"
-      },
-      {
-        name: "Science (Grades 7 - 10)",
-        description: "Problem solving and Strong foundations in physics, chemistry and physics.",
-        icon: "microscope"
-      },
-      {
-        name: "Physics (Grades 11-12)",
-        description: "Kinematics, forces, energy, waves, electricity, magnetism, and modern physics.",
-        icon: "atom"
-      },
-      {
-        name: "Study Skills",
-        description: "Time management, note-taking, exam preparation, and learning strategies.",
-        icon: "brain"
-      }
-    ]
+    ],
   },
 
-//   // Pricing Section
-//   pricing: {
-//     title: "Flexible Pricing Options",
-//     subtitle: "Choose the plan that works best for you",
-//     plans: [
-//       {
-//         name: "Hourly",
-//         price: "$45",
-//         period: "per hour",
-//         description: "Perfect for occasional help or trying out tutoring",
-//         features: [
-//           "1-on-1 personalized sessions",
-//           "Flexible scheduling",
-//           "Custom lesson plans",
-//           "Progress reports"
-//         ],
-//         highlighted: false
-//       },
-//       {
-//         name: "Package Deal",
-//         price: "$400",
-//         period: "10 hours",
-//         description: "Best value for regular weekly sessions",
-//         features: [
-//           "Everything in Hourly",
-//           "Save $50 per package",
-//           "Priority booking",
-//           "Free study materials",
-//           "Parent progress calls"
-//         ],
-//         highlighted: true
-//       },
-//       {
-//         name: "Exam Prep Intensive",
-//         price: "$500",
-//         period: "12 hours",
-//         description: "Focused preparation for midterms and finals",
-//         features: [
-//           "Everything in Package",
-//           "Exam strategy sessions",
-//           "Practice tests & review",
-//           "Email support between sessions",
-//           "Customized study guides"
-//         ],
-//         highlighted: false
-//       }
-//     ]
-//   },
+  subjects: {
+    label: 'Subjects',
+    title: 'Math and Physics, aligned to Ontario courses',
+    subtitle: 'Pick your course or ask if yours is not listed.',
+    list: [
+      {
+        name: 'Math',
+        grades: 'Grades 9-12',
+        courses: ['MPM1D', 'MPM2D', 'MCR3U', 'MHF4U', 'MCV4U'],
+        description: 'Algebra, functions, trigonometry, advanced functions, calculus and vectors.',
+      },
+      {
+        name: 'Physics',
+        grades: 'Grades 11-12',
+        courses: ['SPH3U', 'SPH4U'],
+        description: 'Kinematics, forces, energy, waves, electricity, magnetism and modern physics.',
+      },
+      {
+        name: 'Chemistry',
+        grades: 'Grades 11-12',
+        courses: ['SCH3U', 'SCH4U'],
+        description: 'Ask about availability for your course.',
+      },
+    ],
+  },
 
-//   // Testimonials Section
-//   testimonials: {
-//     title: "What Students & Parents Say",
-//     list: [
-//       {
-//         name: "Sarah M.",
-//         role: "Grade 11 Student",
-//         text: "My math grade went from a 68% to an 87% in just one semester! The tutoring sessions were so helpful and easy to understand.",
-//         rating: 5
-//       },
-//       {
-//         name: "David P.",
-//         role: "Parent",
-//         text: "Our daughter's confidence has skyrocketed. Not only did her grades improve, but she actually enjoys studying now. Highly recommend!",
-//         rating: 5
-//       },
-//       {
-//         name: "Jessica L.",
-//         role: "Grade 12 Student",
-//         text: "The exam prep package was worth every penny. I felt so prepared going into my calculus final and ended up with a 92%!",
-//         rating: 5
-//       },
-//       {
-//         name: "Michael Chen",
-//         role: "Parent",
-//         text: "Patient, knowledgeable, and great at explaining complex concepts. Our son's marks improved across all subjects thanks to the study skills coaching.",
-//         rating: 5
-//       },
-//       {
-//         name: "Emma R.",
-//         role: "Grade 10 Student",
-//         text: "English essays used to stress me out so much. Now I have a clear structure to follow and my writing has improved so much!",
-//         rating: 5
-//       },
-//       {
-//         name: "Robert K.",
-//         role: "Parent",
-//         text: "Flexible scheduling, regular updates, and most importantly - results. Our daughter is now on the honor roll. Thank you!",
-//         rating: 5
-//       }
-//     ]
-//   },
+  about: {
+    label: 'About',
+    title: 'Hi, I’m Poojitha',
+    description:
+      'I’m a University of Toronto graduate student with a Computer Engineering degree, and I tutor Ontario high school Math and Physics. I teach the way I wish I had been taught: calm, clear, and focused on why a method works so students can use it on any question.',
+    languages: 'Languages: English, Telugu and Hindi',
+    values: [
+      {
+        title: 'Patient and clear',
+        description: 'Students can ask anything and make mistakes in sessions. That is how understanding gets built.',
+      },
+      {
+        title: 'Structured',
+        description: 'Each session has a goal, and we keep track of what is fixed and what comes next.',
+      },
+      {
+        title: 'Built for tests',
+        description: 'Practice that matches how Ontario courses are assessed, including unit tests and exams.',
+      },
+    ],
+  },
 
-  // Booking Section
+  pricing: {
+    show: true,
+    label: 'Rates',
+    title: 'Simple, transparent rates',
+    subtitle: 'Your first 15 minutes are free.',
+    plans: [
+      {
+        name: 'Online',
+        price: '$25',
+        period: 'per hour',
+        description: 'Live one-on-one over video, with a shared digital whiteboard.',
+      },
+      {
+        name: 'In person',
+        price: '$35',
+        period: 'per hour',
+        description: 'At your home or a local library in Durham Region. Rate can vary with distance.',
+      },
+    ],
+  },
+
+  faq: {
+    label: 'FAQ',
+    title: 'Common questions',
+    list: [
+      {
+        q: 'What happens in the free trial?',
+        a: 'A 15-minute chat about the course and where your teen is stuck, plus one quick example so you can see how I teach. There is no obligation.',
+      },
+      {
+        q: 'Where do you tutor in person?',
+        a: 'Across Durham Region, including Ajax, Pickering, Whitby and Oshawa. Message me if you are nearby but not sure.',
+      },
+      {
+        q: 'Which courses do you cover?',
+        a: 'Ontario Math from Grade 9 to Grade 12 (MPM1D, MPM2D, MCR3U, MHF4U, MCV4U) and Physics (SPH3U, SPH4U). Chemistry is available on request.',
+      },
+      {
+        q: 'How do online sessions work?',
+        a: 'We meet on video and work on a shared whiteboard, so your teen sees every step. You will get the meeting link after booking.',
+      },
+      {
+        q: 'Do you help before tests and exams?',
+        a: 'Yes. We can plan sessions around unit tests and exam dates, with practice questions that match the course.',
+      },
+    ],
+  },
+
   booking: {
-    title: "Book Your Free Intro Call",
-    subtitle: "Let's discuss your goals and create a personalized learning plan",
-    description: "Schedule a complimentary 20-minute consultation to see how tutoring can help you succeed."
+    label: 'Book',
+    title: 'Book your free 15-minute trial',
+    subtitle: 'Pick a time that works. If nothing fits, send a message below.',
   },
 
-  // Contact Section
   contact: {
-    title: "Get in Touch",
-    subtitle: "Have questions? Send me a message and I'll get back to you within 24 hours.",
-    email: "tutor@example.com"
+    label: 'Contact',
+    title: 'Send a message',
+    subtitle: 'Tell me the course and what is going on. I will reply as soon as I can.',
+    // Set VITE_CONTACT_EMAIL in .env.local and in your hosting provider's environment settings.
+    email: import.meta.env.VITE_CONTACT_EMAIL || 'tutor@example.com',
   },
 
-  // Instagram Section
   instagram: {
-    title: "From Instagram",
-    subtitle: "Tips, study strategies, and tutoring highlights.",
-    username: "poojitha_private_tutoring",
+    label: 'Instagram',
+    title: 'Free study tips on Instagram',
+    subtitle: 'Quick Math and Physics lessons, exam tips and notes for parents.',
+    username: 'poojitha.stem.tutor',
+    // Paste post or reel links here to embed them on the site.
     posts: [
-      // Paste your Instagram post URLs here (must be post/reel links)
-      // "https://www.instagram.com/p/XXXXXXXXXXX/",
-      // "https://www.instagram.com/reel/XXXXXXXXXXX/"
-    ]
+      // 'https://www.instagram.com/p/XXXXXXXXXXX/',
+    ],
   },
 
-  // Navigation
   nav: {
     links: [
-      { name: "Home", href: "#home" },
-      { name: "About", href: "#about" },
-      { name: "Subjects", href: "#subjects" },
-    //   { name: "Pricing", href: "#pricing" },
-    //   { name: "Testimonials", href: "#testimonials" },
-      { name: "Booking", href: "#booking" },
-      { name: "Contact", href: "#contact" },
-      { name: "Instagram", href: "#instagram" }
-    ]
-  }
+      { name: 'Subjects', href: '#subjects' },
+      { name: 'About', href: '#about' },
+      { name: 'Rates', href: '#pricing' },
+      { name: 'FAQ', href: '#faq' },
+      { name: 'Contact', href: '#contact' },
+    ],
+  },
 };

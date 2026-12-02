@@ -1,4 +1,4 @@
-# Professional Tutoring Website
+# Poojitha STEM Tutoring Website
 
 A modern, responsive tutoring website built with React, Vite, Tailwind CSS, and Framer Motion.
 

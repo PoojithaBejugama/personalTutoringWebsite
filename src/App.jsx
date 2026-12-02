@@ -1,42 +1,31 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
+import HowItWorks from './components/HowItWorks';
 import Subjects from './components/Subjects';
+import About from './components/About';
 import Pricing from './components/Pricing';
-import Testimonials from './components/Testimonials';
+import Faq from './components/Faq';
 import BookingEmbed from './components/BookingEmbed';
 import Contact from './components/Contact';
 import InstagramFeed from './components/InstagramFeed';
 import Footer from './components/Footer';
-import backgroundImg from './assets/background.png';
 
-function App() {
+export default function App() {
   return (
-    <div 
-      className="min-h-screen text-brand-text"
-      style={{
-        backgroundImage: `url(${backgroundImg})`,
-        backgroundSize: 'contain',
-        backgroundPosition: 'top center',
-        backgroundAttachment: 'scroll',
-        backgroundRepeat: 'repeat',
-        backgroundColor: '#fff7fb'
-      }}
-    >
+    <>
       <Navbar />
-      <main className="py-8">
+      <main>
         <Hero />
-        <About />
+        <HowItWorks />
         <Subjects />
-        {/* <Pricing />
-        <Testimonials /> */}
+        <About />
+        <Pricing />
+        <Faq />
         <BookingEmbed />
         <Contact />
         <InstagramFeed />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
-
-export default App;
